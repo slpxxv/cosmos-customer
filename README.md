@@ -1,8 +1,8 @@
 # slpxxv/cosmos-customer
 
-Klienci dla [Cosmos](https://github.com/slpxxv/cosmos): rejestracja i logowanie, reset hasła, grupy klientów, panel oraz segmenty `logged_in` i `customer_group` dla full page cache.
+Customers for [Cosmos](https://github.com/slpxxv/cosmos): registration and sign-in, password reset, customer groups, an admin area, and the `logged_in` and `customer_group` segments for the full page cache.
 
-## Instalacja
+## Installation
 
 ```json
 "repositories": [{ "type": "vcs", "url": "git@github.com:slpxxv/cosmos-customer.git" }]
@@ -13,4 +13,4 @@ composer require slpxxv/cosmos-customer
 php artisan cosmos:upgrade && npm run build
 ```
 
-Testy: `composer install && composer test`.
+Tests: `composer install && composer test`.
