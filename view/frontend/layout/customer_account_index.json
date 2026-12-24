@@ -1,0 +1,30 @@
+{
+    "into": {
+        "content": [
+            {
+                "block": "customer.account",
+                "template": "Cosmos_Customer::account",
+                "component": "Cosmos_Customer::Account",
+                "args": {
+                    "logout_url": {
+                        "$url": "customer.logout"
+                    },
+                    "labels": {
+                        "title": {
+                            "$t": "My account"
+                        },
+                        "email": {
+                            "$t": "Email"
+                        },
+                        "group": {
+                            "$t": "Customer group"
+                        },
+                        "logout": {
+                            "$t": "Sign out"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

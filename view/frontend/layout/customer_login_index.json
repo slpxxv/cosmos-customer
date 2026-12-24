@@ -1,0 +1,45 @@
+{
+    "into": {
+        "content": [
+            {
+                "block": "customer.login",
+                "template": "Cosmos_Customer::login",
+                "component": "Cosmos_Customer::LoginForm",
+                "args": {
+                    "action": {
+                        "$url": "customer.login"
+                    },
+                    "register_url": {
+                        "$url": "customer.register"
+                    },
+                    "labels": {
+                        "title": {
+                            "$t": "Sign in"
+                        },
+                        "email": {
+                            "$t": "Email"
+                        },
+                        "password": {
+                            "$t": "Password"
+                        },
+                        "remember": {
+                            "$t": "Remember me"
+                        },
+                        "submit": {
+                            "$t": "Sign in"
+                        },
+                        "register": {
+                            "$t": "Create an account"
+                        },
+                        "forgot": {
+                            "$t": "Forgot password?"
+                        }
+                    },
+                    "forgot_url": {
+                        "$url": "customer.password.request"
+                    }
+                }
+            }
+        ]
+    }
+}

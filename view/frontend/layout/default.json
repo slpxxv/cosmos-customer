@@ -1,0 +1,42 @@
+{
+    "into": {
+        "header.links": [
+            {
+                "block": "customer.login_link",
+                "segment": {
+                    "logged_in": [
+                        ""
+                    ]
+                },
+                "template": "Cosmos_Customer::login-link",
+                "component": "Cosmos_Customer::LoginLink",
+                "args": {
+                    "url": {
+                        "$url": "customer.login"
+                    },
+                    "label": {
+                        "$t": "Sign in"
+                    }
+                }
+            },
+            {
+                "block": "customer.account_link",
+                "segment": {
+                    "logged_in": [
+                        "1"
+                    ]
+                },
+                "template": "Cosmos_Customer::account-link",
+                "component": "Cosmos_Customer::AccountLink",
+                "args": {
+                    "url": {
+                        "$url": "customer.account"
+                    },
+                    "label": {
+                        "$t": "My account"
+                    }
+                }
+            }
+        ]
+    }
+}

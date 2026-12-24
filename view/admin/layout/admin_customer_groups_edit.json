@@ -1,0 +1,53 @@
+{
+    "into": {
+        "page.actions": [
+            {
+                "block": "group.back",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Button",
+                "args": {
+                    "label": {
+                        "$t": "Back"
+                    },
+                    "variant": "ghost",
+                    "route": "admin.customer-groups.index"
+                }
+            },
+            {
+                "block": "group.delete",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Button",
+                "args": {
+                    "label": {
+                        "$t": "Delete"
+                    },
+                    "variant": "danger",
+                    "method": "DELETE",
+                    "confirm": {
+                        "$t": "Delete this group? This cannot be undone."
+                    }
+                }
+            },
+            {
+                "block": "group.save",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Button",
+                "args": {
+                    "label": {
+                        "$t": "Save"
+                    },
+                    "variant": "primary",
+                    "form": "group-form"
+                }
+            }
+        ],
+        "content": [
+            {
+                "block": "group.form",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Form",
+                "args": {
+                    "form": {
+                        "$object": "Cosmos\\Customer\\UI\\Form\\CustomerGroupForm"
+                    }
+                }
+            }
+        ]
+    }
+}

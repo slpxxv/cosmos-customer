@@ -1,0 +1,33 @@
+{
+    "into": {
+        "content": [
+            {
+                "block": "customer.register",
+                "template": "Cosmos_Customer::register",
+                "component": "Cosmos_Customer::RegisterForm",
+                "args": {
+                    "action": {
+                        "$url": "customer.register"
+                    },
+                    "labels": {
+                        "title": {
+                            "$t": "Create an account"
+                        },
+                        "name": {
+                            "$t": "Name"
+                        },
+                        "email": {
+                            "$t": "Email"
+                        },
+                        "password": {
+                            "$t": "Password"
+                        },
+                        "submit": {
+                            "$t": "Register"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

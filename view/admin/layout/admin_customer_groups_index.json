@@ -1,0 +1,28 @@
+{
+    "into": {
+        "page.actions": [
+            {
+                "block": "groups.add",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Button",
+                "args": {
+                    "label": {
+                        "$t": "Add group"
+                    },
+                    "variant": "primary",
+                    "route": "admin.customer-groups.create"
+                }
+            }
+        ],
+        "content": [
+            {
+                "block": "groups.grid",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Grid",
+                "args": {
+                    "grid": {
+                        "$object": "Cosmos\\Customer\\UI\\Grid\\CustomerGroupsGrid"
+                    }
+                }
+            }
+        ]
+    }
+}

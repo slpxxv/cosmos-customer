@@ -1,0 +1,7 @@
+{
+    "name": "Cosmos_Customer",
+    "version": "1.0.0",
+    "description": "Customers, customer groups and the segments the page cache varies by.",
+    "sequence": ["Cosmos_Theme", "Cosmos_Backend", "Cosmos_User", "Cosmos_Email"],
+    "providers": ["Cosmos\\Customer\\Infrastructure\\Provider\\CustomerServiceProvider"]
+}

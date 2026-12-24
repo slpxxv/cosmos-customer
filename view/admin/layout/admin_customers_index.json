@@ -1,0 +1,15 @@
+{
+    "into": {
+        "content": [
+            {
+                "block": "customers.grid",
+                "class": "Cosmos\\Backend\\UI\\Block\\Widget\\Grid",
+                "args": {
+                    "grid": {
+                        "$object": "Cosmos\\Customer\\UI\\Grid\\CustomersGrid"
+                    }
+                }
+            }
+        ]
+    }
+}
