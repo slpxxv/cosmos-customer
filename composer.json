@@ -6,7 +6,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4",
-        "slpxxv/cosmos": "^1.0"
+        "slpxxv/cosmos-framework": "^0.1"
     },
     "require-dev": {
         "orchestra/testbench": "^11.0",
@@ -20,7 +20,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "git@github.com:slpxxv/cosmos.git"
+            "url": "git@github.com:slpxxv/cosmos-framework.git"
         }
     ],
     "scripts": {

@@ -10,6 +10,12 @@ interface CustomerRepository
 {
     public function find(int $id): ?Customer;
 
+    public function findByPublicId(string $publicId): ?Customer;
+
+    public function findByEmail(string $email): ?Customer;
+
+    public function passwordHash(int $id): ?string;
+
     public function emailTaken(string $email, ?int $exceptId = null): bool;
 
     /** Persists the customer; $plainPassword is hashed when given. */

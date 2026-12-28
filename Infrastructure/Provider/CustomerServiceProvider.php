@@ -10,15 +10,20 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
-/** Registers the "customer" guard. */
+/** Registers the "customer" guard. Values already set in config/auth.php win. */
 final class CustomerServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $config = $this->app['config'];
-        $config->set('auth.guards.customer', ['driver' => 'session', 'provider' => 'customers']);
-        $config->set('auth.providers.customers', ['driver' => 'eloquent', 'model' => CustomerRecord::class]);
-        $config->set('auth.passwords.customers', ['provider' => 'customers', 'table' => 'customer_password_resets', 'expire' => 60, 'throttle' => 60]);
+        $defaults = [
+            'auth.guards.customer' => ['driver' => 'session', 'provider' => 'customers'],
+            'auth.providers.customers' => ['driver' => 'eloquent', 'model' => CustomerRecord::class],
+            'auth.passwords.customers' => ['provider' => 'customers', 'table' => 'customer_password_resets', 'expire' => 60, 'throttle' => 60],
+        ];
+        foreach ($defaults as $key => $values) {
+            $config->set($key, [...$values, ...(array) $config->get($key, [])]);
+        }
     }
 
     public function boot(): void

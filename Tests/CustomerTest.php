@@ -44,7 +44,7 @@ final class CustomerTest extends TestCase
 
     public function test_snapshot_round_trip_does_not_revalidate(): void
     {
-        $data = ['id' => 7, 'name' => 'Old', 'email' => 'saved-under-older-rules', 'group_id' => 1, 'is_active' => true];
+        $data = ['id' => 7, 'name' => 'Old', 'email' => 'saved-under-older-rules', 'group_id' => 1, 'is_active' => true, 'public_id' => null, 'email_verified_at' => null];
 
         $this->assertSame($data, Customer::fromSnapshot($data)->snapshot());
         $this->expectException(InvalidCustomer::class);
@@ -55,7 +55,7 @@ final class CustomerTest extends TestCase
     {
         // Modules are discovered before the test can change configuration, so add the fixture one here.
         require_once __DIR__.'/Fixtures/modules/Acme/GridExt/IdColumn.php';
-        $cosmos = (string) InstalledVersions::getInstallPath('slpxxv/cosmos');
+        $cosmos = (string) InstalledVersions::getInstallPath('slpxxv/cosmos-framework');
         $this->app->instance(ModuleRegistry::class, new ModuleRegistry(
             [$cosmos.'/modules', __DIR__.'/Fixtures/modules'],
             new ModuleState('/nonexistent'),

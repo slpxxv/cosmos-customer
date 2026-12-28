@@ -18,6 +18,25 @@ final class EloquentCustomerRepository implements CustomerRepository
         return $record ? $this->toDomain($record) : null;
     }
 
+    public function findByPublicId(string $publicId): ?Customer
+    {
+        $record = CustomerRecord::query()->where('public_id', $publicId)->first();
+
+        return $record ? $this->toDomain($record) : null;
+    }
+
+    public function findByEmail(string $email): ?Customer
+    {
+        $record = CustomerRecord::query()->where('email', mb_strtolower(trim($email)))->first();
+
+        return $record ? $this->toDomain($record) : null;
+    }
+
+    public function passwordHash(int $id): ?string
+    {
+        return CustomerRecord::query()->find($id)?->getAuthPassword();
+    }
+
     public function emailTaken(string $email, ?int $exceptId = null): bool
     {
         return CustomerRecord::query()
@@ -29,7 +48,8 @@ final class EloquentCustomerRepository implements CustomerRepository
     public function save(Customer $customer, ?string $plainPassword = null): Customer
     {
         $record = $customer->id !== null ? CustomerRecord::query()->findOrFail($customer->id) : new CustomerRecord;
-        $record->fill(Arr::except($customer->snapshot(), 'id'));
+        $record->fill(Arr::only($customer->snapshot(), ['name', 'email', 'group_id', 'is_active']));
+        $record->email_verified_at = $customer->emailVerifiedAt();
         if ($plainPassword !== null) {
             $record->password = $plainPassword;
             $record->setRememberToken(Str::random(60));
@@ -52,6 +72,8 @@ final class EloquentCustomerRepository implements CustomerRepository
             'email' => $record->email,
             'group_id' => $record->group_id,
             'is_active' => $record->is_active,
+            'public_id' => $record->public_id,
+            'email_verified_at' => $record->email_verified_at?->toDateTimeImmutable(),
         ]);
     }
 }
