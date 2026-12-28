@@ -55,7 +55,7 @@ final class CustomerTest extends TestCase
     {
         // Modules are discovered before the test can change configuration, so add the fixture one here.
         require_once __DIR__.'/Fixtures/modules/Acme/GridExt/IdColumn.php';
-        $cosmos = (string) InstalledVersions::getInstallPath('slpxxv/cosmos');
+        $cosmos = (string) InstalledVersions::getInstallPath('slpxxv/cosmos-framework');
         $this->app->instance(ModuleRegistry::class, new ModuleRegistry(
             [$cosmos.'/modules', __DIR__.'/Fixtures/modules'],
             new ModuleState('/nonexistent'),
