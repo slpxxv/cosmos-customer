@@ -14,6 +14,7 @@ final readonly class SaveCustomer
     public function __construct(
         private CustomerRepository $customers,
         private CustomerGroupRepository $groups,
+        private ChangePassword $change,
     ) {}
 
     public function handle(?int $id, string $name, string $email, int $groupId, bool $active = true, ?string $password = null): Customer
@@ -38,6 +39,15 @@ final readonly class SaveCustomer
             $active ? $customer->activate() : $customer->deactivate();
         }
 
-        return $this->customers->save($customer, $password ?: null);
+        if ($id === null) {
+            return $this->customers->save($customer, $password);
+        }
+
+        $saved = $this->customers->save($customer);
+        if ($password !== null && $password !== '') {
+            $this->change->handle($id, $password);
+        }
+
+        return $saved;
     }
 }

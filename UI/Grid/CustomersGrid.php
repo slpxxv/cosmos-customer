@@ -30,6 +30,7 @@ final class CustomersGrid extends GridDefinition
             Column::make('is_active', __('Status'))->sortable()
                 ->filter('select', ['1' => __('Active'), '0' => __('Inactive')])
                 ->badge([1 => [__('Active'), 'ok'], 0 => [__('Inactive'), 'off']]),
+            Column::make('email_verified_at', __('Email verified'))->sortable()->datetime(),
             Column::make('created_at', __('Registered'))->sortable()->datetime(),
         ];
     }

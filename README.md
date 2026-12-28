@@ -13,4 +13,12 @@ composer require slpxxv/cosmos-customer
 php artisan cosmos:upgrade && npm run build
 ```
 
+## Identity
+
+- `customers.public_id` (UUID) is given to every customer on creation. Use it outside the application instead of the numeric id.
+- `customers.email_verified_at` is set by `EmailVerification::verify()` and by a finished password reset. The storefront pages do not require it; an application that does checks `Customer::isEmailVerified()`.
+- `DeleteCustomer` dispatches `CustomerDeleting` (inside the transaction) and `CustomerDeleted`. `ChangePassword` dispatches `CustomerPasswordChanged`.
+- An application with its own sign-in pages turns the built-in ones off with the setting `customer/storefront/enabled` = `false`.
+- An application may set `auth.providers.customers.model` in `config/auth.php` to a class that extends `CustomerRecord`.
+
 Tests: `composer install && composer test`.

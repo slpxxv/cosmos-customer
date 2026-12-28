@@ -44,7 +44,7 @@ final class CustomerTest extends TestCase
 
     public function test_snapshot_round_trip_does_not_revalidate(): void
     {
-        $data = ['id' => 7, 'name' => 'Old', 'email' => 'saved-under-older-rules', 'group_id' => 1, 'is_active' => true];
+        $data = ['id' => 7, 'name' => 'Old', 'email' => 'saved-under-older-rules', 'group_id' => 1, 'is_active' => true, 'public_id' => null, 'email_verified_at' => null];
 
         $this->assertSame($data, Customer::fromSnapshot($data)->snapshot());
         $this->expectException(InvalidCustomer::class);

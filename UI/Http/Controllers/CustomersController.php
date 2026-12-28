@@ -7,6 +7,7 @@ namespace Cosmos\Customer\UI\Http\Controllers;
 use Cosmos\Backend\Application\Service\Messages;
 use Cosmos\Backend\UI\Form\FormHandler;
 use Cosmos\Backend\UI\Http\AdminPage;
+use Cosmos\Customer\Application\Service\DeleteCustomer;
 use Cosmos\Customer\Domain\Repository\CustomerRepository;
 use Cosmos\Customer\UI\Form\CustomerForm;
 use Cosmos\Framework\View\Layout\Layout;
@@ -55,9 +56,9 @@ final readonly class CustomersController
         return redirect()->route('admin.customers.edit', $customer);
     }
 
-    public function destroy(int $customer): RedirectResponse
+    public function destroy(DeleteCustomer $delete, int $customer): RedirectResponse
     {
-        $this->customers->delete($customer);
+        $delete->handle($customer);
         $this->messages->success(__('Customer was deleted.'));
 
         return redirect()->route('admin.customers.index');

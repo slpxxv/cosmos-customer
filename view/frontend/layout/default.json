@@ -17,7 +17,8 @@
                     "label": {
                         "$t": "Sign in"
                     }
-                }
+                },
+                "ifconfig": "customer/storefront/enabled"
             },
             {
                 "block": "customer.account_link",
@@ -35,7 +36,8 @@
                     "label": {
                         "$t": "My account"
                     }
-                }
+                },
+                "ifconfig": "customer/storefront/enabled"
             }
         ]
     }

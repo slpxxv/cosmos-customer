@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace Cosmos\Customer\Domain\Model;
 
 use Cosmos\Customer\Domain\Exception\InvalidCustomer;
+use DateTimeImmutable;
 
 final class Customer
 {
+    private ?string $publicId = null;
+
+    private ?DateTimeImmutable $emailVerifiedAt = null;
+
     public function __construct(
         public readonly ?int $id,
         private string $name,
@@ -37,6 +42,27 @@ final class Customer
     public function isActive(): bool
     {
         return $this->active;
+    }
+
+    /** Null until the customer is stored. */
+    public function publicId(): ?string
+    {
+        return $this->publicId;
+    }
+
+    public function emailVerifiedAt(): ?DateTimeImmutable
+    {
+        return $this->emailVerifiedAt;
+    }
+
+    public function isEmailVerified(): bool
+    {
+        return $this->emailVerifiedAt !== null;
+    }
+
+    public function verifyEmail(DateTimeImmutable $at): void
+    {
+        $this->emailVerifiedAt ??= $at;
     }
 
     public function rename(string $name): void
@@ -72,7 +98,7 @@ final class Customer
         $this->active = false;
     }
 
-    /** @return array{id: ?int, name: string, email: string, group_id: int, is_active: bool} */
+    /** @return array{id: ?int, name: string, email: string, group_id: int, is_active: bool, public_id: ?string, email_verified_at: ?DateTimeImmutable} */
     public function snapshot(): array
     {
         return [
@@ -81,13 +107,15 @@ final class Customer
             'email' => $this->email,
             'group_id' => $this->groupId,
             'is_active' => $this->active,
+            'public_id' => $this->publicId,
+            'email_verified_at' => $this->emailVerifiedAt,
         ];
     }
 
     /**
      * Rebuilds a stored customer without applying the rules again.
      *
-     * @param  array{id: ?int, name: string, email: string, group_id: int, is_active: bool}  $data
+     * @param  array{id: ?int, name: string, email: string, group_id: int, is_active: bool, public_id?: ?string, email_verified_at?: ?DateTimeImmutable}  $data
      */
     public static function fromSnapshot(array $data): self
     {
@@ -97,6 +125,8 @@ final class Customer
         $model->email = $data['email'];
         $model->groupId = $data['group_id'];
         $model->active = $data['is_active'];
+        $model->publicId = $data['public_id'] ?? null;
+        $model->emailVerifiedAt = $data['email_verified_at'] ?? null;
 
         return $model;
     }
