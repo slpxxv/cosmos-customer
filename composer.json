@@ -3,7 +3,7 @@
     "name": "slpxxv/cosmos-customer",
     "type": "cosmos-module",
     "description": "Customers for Cosmos: accounts, password reset, groups and page cache segments.",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.4",
         "slpxxv/cosmos-framework": "^0.1"
@@ -20,7 +20,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "git@github.com:slpxxv/cosmos-framework.git"
+            "url": "https://github.com/slpxxv/cosmos-framework.git"
         }
     ],
     "scripts": {
