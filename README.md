@@ -5,7 +5,7 @@ Customers for [Cosmos](https://github.com/slpxxv/cosmos): registration and sign-
 ## Installation
 
 ```json
-"repositories": [{ "type": "vcs", "url": "git@github.com:slpxxv/cosmos-customer.git" }]
+"repositories": [{ "type": "vcs", "url": "https://github.com/slpxxv/cosmos-customer.git" }]
 ```
 
 ```bash
@@ -22,3 +22,7 @@ php artisan cosmos:upgrade && npm run build
 - An application may set `auth.providers.customers.model` in `config/auth.php` to a class that extends `CustomerRecord`.
 
 Tests: `composer install && composer test`.
+
+## License
+
+[MIT](LICENSE.md).
